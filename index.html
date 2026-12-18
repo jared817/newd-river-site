@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEWD RIVER — Official Band Site | Learner's Permit EP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111312;
+      --surface: #191c1a;
+      --surface-2: #222623;
+      --border: #323834;
+      --text: #eae6dc;
+      --muted: #9e9a8f;
+      --yellow: #f4c414;
+      --yellow-dark: #c99d0a;
+      --rust: #a63d2d;
+      --pine: #2e4a3d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .font-display { font-family: 'Anton', Impact, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; }
+    .font-mono { font-family: 'Courier Prime', 'Courier New', monospace; }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 19, 18, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      background: var(--yellow);
+      color: #111;
+      padding: 0.2rem 0.65rem;
+      font-family: 'Anton', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      border: 2px solid #111;
+      box-shadow: 0 0 0 2px var(--yellow);
+      transform: rotate(-1.5deg);
+      text-decoration: none;
+      display: inline-block;
+    }
+    nav { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+    nav a:hover { color: var(--yellow); }
+    .cart-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      font-family: 'Courier Prime', monospace;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .cart-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+    .cart-badge {
+      background: var(--yellow);
+      color: #111;
+      font-weight: 700;
+      padding: 0.05rem 0.4rem;
+      border-radius: 2px;
+      font-size: 0.75rem;
+    }
+
+    /* Layout */
+    main { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem 5rem; }
+    section { padding: 4rem 0 1rem; }
+    .section-tag {
+      font-family: 'Courier Prime', monospace;
+      color: var(--yellow);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    h2 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+      line-height: 1.05;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .hero-photo-wrap {
+      position: relative;
+      border: 1px solid var(--border);
+      background: #0a0b0a;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: contrast(1.04) saturate(0.95);
+    }
+    .hero-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(10,12,11,0.92));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.95;
+      color: var(--text);
+      text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    }
+
+    /* Interactive Bumper Sticker */
+    .sticker-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      padding: 1.5rem;
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .bumper-sticker {
+      background: var(--yellow);
+      color: #111;
+      border: 3px solid #111;
+      outline: 3px solid var(--yellow);
+      padding: 0.65rem 1.75rem;
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+      box-shadow: 6px 6px 0 rgba(0,0,0,0.45);
+    }
+    .bumper-sticker:hover { transform: rotate(-1.5deg) scale(1.02); }
+    .bumper-sticker.shifted { transform: rotate(1.5deg); }
+    .sticker-hint { max-width: 480px; color: var(--muted); font-size: 0.95rem; }
+
+    /* EP Section */
+    .ep-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .ep-grid { grid-template-columns: 1fr; } }
+    .ep-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.5);
+    }
+    .tracklist {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .track-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .track-row:last-of-type { border-bottom: none; }
+    .track-row:hover { background: var(--surface-2); }
+    .track-row.playing { background: rgba(244, 196, 20, 0.1); }
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--yellow);
+      background: transparent;
+      color: var(--yellow);
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .track-row.playing .play-btn { background: var(--yellow); color: #111; }
+    .track-title { font-weight: 700; font-size: 1.05rem; }
+    .track-meta { font-family: 'Courier Prime', monospace; font-size: 0.82rem; color: var(--muted); }
+    .track-dur { font-family: 'Courier Prime', monospace; color: var(--muted); font-size: 0.88rem; }
+    .player-bar {
+      padding: 0.9rem 1.25rem;
+      background: #141715;
+      border-top: 1px solid var(--border);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .player-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .progress-wrap {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .progress-wrap.visible { display: flex; }
+    .progress-bar {
+      flex: 1;
+      accent-color: var(--yellow);
+      cursor: pointer;
+    }
+
+    /* Band Members */
+    .band-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .member-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+    .member-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
+    .member-role {
+      font-family: 'Courier Prime', monospace;
+      color: var(--yellow);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .member-name { font-family: 'Anton', sans-serif; font-size: 1.45rem; margin-bottom: 0.5rem; }
+    .member-bio { font-size: 0.9rem; color: var(--muted); }
+    .license-counter {
+      margin-top: 1.5rem;
+      background: #1b1713;
+      border: 1px solid var(--yellow-dark);
+      padding: 1rem 1.25rem;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: 'Courier Prime', monospace;
+    }
+    .counter-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.9rem;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+    }
+
+    /* Tour */
+    .tour-list {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .tour-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tour-row:last-child { border-bottom: none; }
+    @media (max-width: 720px) {
+      .tour-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+    .tour-date { font-family: 'Courier Prime', monospace; color: var(--yellow); font-weight: 700; }
+    .btn {
+      background: var(--yellow);
+      color: #111;
+      border: none;
+      padding: 0.55rem 1rem;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-size: 0.82rem;
+      border-radius: 2px;
+      transition: background 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn:hover { background: #ffd63b; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); background: transparent; }
+
+    /* Merch */
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .merch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .merch-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+    }
+    .merch-body { padding: 1.15rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+    .merch-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .merch-price { font-family: 'Courier Prime', monospace; color: var(--yellow); font-weight: 700; }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+    .faq-q { font-family: 'Courier Prime', monospace; font-weight: 700; color: var(--yellow); margin-bottom: 0.35rem; }
+    .faq-a { color: var(--muted); font-size: 0.95rem; }
+
+    /* Modals & Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .overlay.open { display: flex; }
+    .ticket-modal {
+      background: #f2ead7;
+      color: #151515;
+      max-width: 460px;
+      width: 100%;
+      border: 3px dashed #151515;
+      padding: 1.75rem;
+      font-family: 'Courier Prime', monospace;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    }
+    .ticket-modal h3 { font-family: 'Anton', sans-serif; font-size: 2rem; letter-spacing: 0.05em; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -380px;
+      width: 360px;
+      max-width: 92vw;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      z-index: 110;
+      transition: right 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+    .drawer.open { right: 0; }
+    .drawer-items { flex: 1; overflow-y: auto; margin: 1rem 0; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#" class="brand-logo">NEWD RIVER</a>
+    <nav>
+      <a href="#ep">Learner's Permit EP</a>
+      <a href="#band">The Band</a>
+      <a href="#tour">PNW Tour</a>
+      <a href="#merch">Merch Table</a>
+      <a href="#faq">The Name FAQ</a>
+      <button class="cart-btn" id="openCartBtn">
+        Merch Bag <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-photo-wrap">
+      <img src="images/hero-band.jpg" alt="Newd River standing by their maroon station wagon near a misty Pacific Northwest river bridge" />
+      <div class="hero-caption">
+        <div>
+          <div class="section-tag">Bothell / Tacoma, WA • Est. Outside a Drive-Thru</div>
+          <h1 class="hero-title">NEWD RIVER</h1>
+        </div>
+        <a href="#ep" class="btn">Listen to Learner's Permit</a>
+      </div>
+    </div>
+
+    <div class="sticker-box">
+      <div id="stickerToggle" class="bumper-sticker" title="Click to shift the space!">NEWD RIVER</div>
+      <div class="sticker-hint">
+        <strong style="color:var(--text);">Click the bumper sticker to shift the space.</strong><br/>
+        Yes, it's pronounced how you think. No, it's not about skinny-dipping. It's a peeling yellow student-driver magnet Toby squinted at in the rain on Highway 99.
+      </div>
+    </div>
+  </section>
+
+  <!-- EP SECTION -->
+  <section id="ep">
+    <div class="section-tag">Debut Release • 4-Track Cassette &amp; Digital</div>
+    <h2>LEARNER'S PERMIT (EP)</h2>
+    <div class="ep-grid">
+      <div>
+        <img class="ep-cover" src="images/ep-cover.jpg" alt="Learner's Permit EP Cover" />
+        <p class="font-mono" style="color:var(--muted); font-size:0.82rem; margin-top:0.75rem;">
+          Recorded on borrowed 8-track tape in a damp Bothell garage between rainstorms. Mastered loud enough to rattle a '94 station wagon hatchback.
+        </p>
+      </div>
+
+      <div class="tracklist">
+        <div class="track-row" data-track="0">
+          <button class="play-btn" aria-label="Play Track 1">&#9654;</button>
+          <div>
+            <div class="track-title">1. Newd River Run (Lead Single)</div>
+            <div class="track-meta">Hazy chorus guitars • Maren on lead vocals • 110 BPM</div>
+          </div>
+          <div class="track-dur">2:55</div>
+        </div>
+        <div class="track-row" data-track="1">
+          <button class="play-btn" aria-label="Play Track 2">&#9654;</button>
+          <div>
+            <div class="track-title">2. Ten and Two (Merge Left)</div>
+            <div class="track-meta">Fuzz-heavy PNW live anthem • Toby on vocals • 145 BPM</div>
+          </div>
+          <div class="track-dur">2:39</div>
+        </div>
+        <div class="track-row" data-track="2">
+          <button class="play-btn" aria-label="Play Track 3">&#9654;</button>
+          <div>
+            <div class="track-title">3. Happy In The Passenger Seat (Shotgun Forever)</div>
+            <div class="track-meta">Deadpan bass-driven slacker rock • Caleb roast • 115 BPM</div>
+          </div>
+          <div class="track-dur">3:00</div>
+        </div>
+        <div class="track-row" data-track="3">
+          <button class="play-btn" aria-label="Play Track 4">&#9654;</button>
+          <div>
+            <div class="track-title">4. Pines Over The Ridge</div>
+            <div class="track-meta">Stripped-back misty acoustic closer • Maren • 75 BPM</div>
+          </div>
+          <div class="track-dur">3:00</div>
+        </div>
+        <div class="player-bar">
+          <div class="player-top">
+            <span id="nowPlaying">Click any track to play (loads audio/Pines_Over_The_Ridge.mp3, or falls back to lo-fi synth preview).</span>
+            <button class="btn btn-outline" id="stopAudioBtn" style="padding:0.3rem 0.65rem; font-size:0.75rem;">Stop</button>
+          </div>
+          <div class="progress-wrap" id="progressWrap">
+            <span id="timeCurrent">0:00</span>
+            <input type="range" class="progress-bar" id="seekBar" min="0" max="100" value="0" />
+            <span id="timeTotal">0:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND MEMBERS -->
+  <section id="band">
+    <div class="section-tag">Four People • One Maroon Station Wagon</div>
+    <h2>MEET THE BAND</h2>
+    <div class="band-grid">
+      <article class="member-card">
+        <img src="images/toby.jpg" alt="Toby Vance" />
+        <div class="member-body">
+          <div class="member-role">Rhythm Guitar &amp; Vocals</div>
+          <div class="member-name">Toby Vance</div>
+          <p class="member-bio">The instigator who misread a peeling bumper magnet outside a Tacoma drive-thru. Writes earnest songs about missed exits, bald tires, and 2:00 AM diner coffee.</p>
+        </div>
+      </article>
+      <article class="member-card">
+        <img src="images/maren.jpg" alt="Maren Lindqvist" />
+        <div class="member-body">
+          <div class="member-role">Lead Vocals &amp; Lead Guitar</div>
+          <div class="member-name">Maren Lindqvist</div>
+          <p class="member-bio">Ditched conservatory training for a pawn-shop Jazzmaster and three chorus pedals. Her deadpan, breathy delivery is why critics take a bumper-sticker band seriously.</p>
+        </div>
+      </article>
+      <article class="member-card">
+        <img src="images/devon.jpg" alt="Devon Kowalski" />
+        <div class="member-body">
+          <div class="member-role">Bass &amp; Analog Synth</div>
+          <div class="member-name">Devon Kowalski</div>
+          <p class="member-bio">Municipal water-quality technician by day, making him the only member who actually knows anything about rivers. Holds down the low end and the van's oil changes.</p>
+        </div>
+      </article>
+      <article class="member-card">
+        <img src="images/caleb.jpg" alt="Caleb Clutch Morales" />
+        <div class="member-body">
+          <div class="member-role">Drums (Passenger Seat)</div>
+          <div class="member-name">Caleb "Clutch" Morales</div>
+          <p class="member-bio">29 years old and still doesn't have a driver's license. Keeps rock-solid time on the kit while everyone else is permanently stuck hauling his drums to gigs.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="license-counter">
+      <div>
+        <strong style="color:var(--yellow);">CALEB'S LICENSE WATCH:</strong>
+        <span style="color:var(--muted);">Time elapsed since Caleb promised to "definitely book his DMV driving test next Tuesday":</span>
+      </div>
+      <div class="counter-num" id="calebCounter">1,412d 00h 00m 00s</div>
+    </div>
+  </section>
+
+  <!-- PNW TOUR -->
+  <section id="tour">
+    <div class="section-tag">Regional Run • All Ages Till 10 PM</div>
+    <h2>PNW TOUR DATES</h2>
+    <div class="tour-list">
+      <div class="tour-row">
+        <div class="tour-date">JAN 16</div>
+        <div><strong>Seattle, WA</strong><br/><span class="track-meta">The Tractor Tavern (Ballard)</span></div>
+        <div class="track-meta">w/ The Turn Signals</div>
+        <button class="btn ticket-btn" data-date="JAN 16, 2027" data-city="Seattle, WA" data-venue="The Tractor Tavern">Print Stub ($12)</button>
+      </div>
+      <div class="tour-row">
+        <div class="tour-date">JAN 23</div>
+        <div><strong>Tacoma, WA</strong><br/><span class="track-meta">Real Art Tacoma</span></div>
+        <div class="track-meta">Original Drive-Thru Homecoming</div>
+        <button class="btn ticket-btn" data-date="JAN 23, 2027" data-city="Tacoma, WA" data-venue="Real Art Tacoma">Print Stub ($10)</button>
+      </div>
+      <div class="tour-row">
+        <div class="tour-date">JAN 30</div>
+        <div><strong>Olympia, WA</strong><br/><span class="track-meta">Le Voyeur Café &amp; Lounge</span></div>
+        <div class="track-meta">Cassette Release Show</div>
+        <button class="btn ticket-btn" data-date="JAN 30, 2027" data-city="Olympia, WA" data-venue="Le Voyeur">Print Stub ($10)</button>
+      </div>
+      <div class="tour-row">
+        <div class="tour-date">FEB 06</div>
+        <div><strong>Portland, OR</strong><br/><span class="track-meta">Mississippi Studios</span></div>
+        <div class="track-meta">If the wagon makes it past Kelso</div>
+        <button class="btn ticket-btn" data-date="FEB 06, 2027" data-city="Portland, OR" data-venue="Mississippi Studios">Print Stub ($14)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCH -->
+  <section id="merch">
+    <div class="section-tag">Help Pay For Brake Pads</div>
+    <h2>THE MERCH TABLE</h2>
+    <div class="merch-grid">
+      <div class="merch-card">
+        <img src="images/merch-sticker.jpg" alt="NEWD RIVER Bumper Sticker" />
+        <div class="merch-body">
+          <div class="merch-top">
+            <strong>"NEWD RIVER" Bumper Sticker</strong>
+            <span class="merch-price">$4</span>
+          </div>
+          <p class="member-bio">Weatherproof yellow vinyl with authentic shifted spacing. Confuses tailgaters on I-5 immediately.</p>
+          <button class="btn add-cart" style="margin-top:auto;" data-name="NEWD RIVER Bumper Sticker" data-price="4">Add to Bag</button>
+        </div>
+      </div>
+      <div class="merch-card">
+        <img src="images/merch-cassette.jpg" alt="Learner's Permit Cassette" />
+        <div class="merch-body">
+          <div class="merch-top">
+            <strong>Learner's Permit (Cassette)</strong>
+            <span class="merch-price">$10</span>
+          </div>
+          <p class="member-bio">Smoky translucent shell with hand-stamped yellow label. Includes all 4 tracks + liner notes from Devon.</p>
+          <button class="btn add-cart" style="margin-top:auto;" data-name="Learner's Permit Cassette" data-price="10">Add to Bag</button>
+        </div>
+      </div>
+      <div class="merch-card">
+        <img src="images/merch-tee.jpg" alt="Newd River Tour Tee" />
+        <div class="merch-body">
+          <div class="merch-top">
+            <strong>Old Bridge PNW Tour Tee</strong>
+            <span class="merch-price">$24</span>
+          </div>
+          <p class="member-bio">Washed charcoal 100% cotton with distressed yellow bridge &amp; evergreens print. Pre-softened for garage rehearsals.</p>
+          <button class="btn add-cart" style="margin-top:auto;" data-name="Old Bridge PNW Tour Tee" data-price="24">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="section-tag">Clearing Up The Radio Interview</div>
+    <h2>ORIGIN STORY FAQ</h2>
+    <div class="faq-item">
+      <div class="faq-q">Q: Wait... is your band actually called "Nude River"?</div>
+      <div class="faq-a">A: Technically it sounds identical out loud, which caused a 45-minute misunderstanding on college FM radio before our first EP. It's spelled <strong>NEWD RIVER</strong>—just the bumper sticker "NEW DRIVER" with the space nudged one letter to the right.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q: Does Caleb really not have a driver's license?</div>
+      <div class="faq-a">A: Really. He passed the written test in 2019, lost the paper slip, and has been riding shotgun ever since. He brings elite gas-station snacks, so we let it slide.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q: Is the maroon station wagon still running?</div>
+      <div class="faq-a">A: Mostly. The check engine light has been on since 2023, which inspired Track 2.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 NEWD RIVER • Stay in your lane • Hosted on jareds.me
+</footer>
+
+<!-- Ticket Stub Modal -->
+<div class="overlay" id="ticketOverlay">
+  <div class="ticket-modal">
+    <div style="font-size:0.75rem; letter-spacing:0.15em; margin-bottom:0.4rem;">ADMIT ONE • GENERAL ADMISSION</div>
+    <h3>NEWD RIVER LIVE</h3>
+    <hr style="border:none; border-top:2px solid #151515; margin:0.75rem 0;" />
+    <p><strong>DATE:</strong> <span id="tDate"></span></p>
+    <p><strong>CITY:</strong> <span id="tCity"></span></p>
+    <p><strong>VENUE:</strong> <span id="tVenue"></span></p>
+    <p style="margin-top:0.75rem; font-size:0.8rem;">* Please do not ask Caleb for a ride home after the show.</p>
+    <div style="margin-top:1.25rem; display:flex; gap:0.75rem;">
+      <button class="btn" onclick="window.print()">Print Stub</button>
+      <button class="btn btn-outline" style="color:#151515; border-color:#151515;" id="closeTicket">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="drawer" id="cartDrawer">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h3 class="font-display" style="font-size:1.6rem;">MERCH BAG</h3>
+    <button class="btn btn-outline" id="closeCartBtn">Close</button>
+  </div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div style="border-top:1px solid var(--border); padding-top:1rem;">
+    <div style="display:flex; justify-content:space-between; font-family:'Courier Prime',monospace; margin-bottom:1rem;">
+      <strong>TOTAL:</strong>
+      <strong id="cartTotal" style="color:var(--yellow);">$0</strong>
+    </div>
+    <button class="btn" style="width:100%;" id="checkoutBtn">Checkout (Demo)</button>
+  </div>
+</div>
+
+<script>
+  // 1. Interactive Bumper Sticker Space Shift
+  const sticker = document.getElementById('stickerToggle');
+  let shifted = false;
+  sticker.addEventListener('click', () => {
+    shifted = !shifted;
+    sticker.textContent = shifted ? 'NEW DRIVER' : 'NEWD RIVER';
+    sticker.classList.toggle('shifted', shifted);
+  });
+
+  // 2. Caleb's Live No-License Counter
+  const calebEl = document.getElementById('calebCounter');
+  const startDate = new Date('2023-02-05T09:00:00Z').getTime();
+  function updateCounter() {
+    const diff = Math.max(0, Date.now() - startDate);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    calebEl.textContent = `${d.toLocaleString()}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  }
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // 3. Hybrid HTML5 Audio Player (tries audio/trackN.mp3/.m4a/.wav first, falls back to Web Audio preview)
+  let audioCtx = null;
+  let activeTimer = null;
+  let activeTrack = null;
+  const htmlAudio = new Audio();
+  const progressWrap = document.getElementById('progressWrap');
+  const seekBar = document.getElementById('seekBar');
+  const timeCurrent = document.getElementById('timeCurrent');
+  const timeTotal = document.getElementById('timeTotal');
+  const nowPlayingEl = document.getElementById('nowPlaying');
+
+  const trackConfigs = [
+    { name: 'Newd River Run', base: 'audio/Newd_River_Run', bpm: 110, type: 'triangle', notes: [220, 261.63, 329.63, 293.66] },
+    { name: 'Ten and Two (Merge Left)', base: 'audio/Ten_and_Two', bpm: 145, type: 'sawtooth', notes: [146.83, 146.83, 174.61, 196.00] },
+    { name: 'Happy In The Passenger Seat', base: 'audio/Happy_In_The_Passenger_Seat', bpm: 115, type: 'square', notes: [110, 130.81, 146.83, 164.81] },
+    { name: 'Pines Over The Ridge', base: 'audio/Pines_Over_The_Ridge', bpm: 75, type: 'sine', notes: [196.00, 246.94, 293.66, 220.00] }
+  ];
+
+  function fmtTime(sec) {
+    if (!isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  htmlAudio.addEventListener('timeupdate', () => {
+    if (htmlAudio.duration) {
+      seekBar.value = (htmlAudio.currentTime / htmlAudio.duration) * 100;
+      timeCurrent.textContent = fmtTime(htmlAudio.currentTime);
+      timeTotal.textContent = fmtTime(htmlAudio.duration);
+    }
+  });
+  htmlAudio.addEventListener('ended', stopAllAudio);
+  seekBar.addEventListener('input', () => {
+    if (htmlAudio.duration) htmlAudio.currentTime = (seekBar.value / 100) * htmlAudio.duration;
+  });
+
+  function stopAllAudio() {
+    if (activeTimer) clearInterval(activeTimer);
+    activeTimer = null;
+    htmlAudio.pause();
+    htmlAudio.removeAttribute('src');
+    htmlAudio.load();
+    progressWrap.classList.remove('visible');
+    activeTrack = null;
+    document.querySelectorAll('.track-row').forEach(r => {
+      r.classList.remove('playing');
+      r.querySelector('.play-btn').innerHTML = '&#9654;';
+    });
+    nowPlayingEl.textContent = 'Click any track to play (loads audio/track1–4.mp3, or falls back to lo-fi synth preview).';
+  }
+
+  function startSynthFallback(idx) {
+    const cfg = trackConfigs[idx];
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    progressWrap.classList.remove('visible');
+    nowPlayingEl.textContent = `Lo-fi synth preview: ${cfg.name} (drop ${cfg.base}.mp3 into audio/ for full track)`;
+
+    let step = 0;
+    const stepMs = (60 / cfg.bpm) * 1000;
+    function triggerNote() {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      osc.type = cfg.type;
+      osc.frequency.value = cfg.notes[step % cfg.notes.length];
+      filter.type = 'lowpass';
+      filter.frequency.value = cfg.type === 'sawtooth' ? 900 : 1400;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (stepMs / 1000) * 0.9);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + (stepMs / 1000) * 0.92);
+      step++;
+    }
+    triggerNote();
+    activeTimer = setInterval(triggerNote, stepMs);
+  }
+
+  function tryRealAudio(idx, exts = ['.mp3', '.m4a', '.wav']) {
+    const cfg = trackConfigs[idx];
+    if (!exts.length) {
+      if (activeTrack === idx) startSynthFallback(idx);
+      return;
+    }
+    const [ext, ...rest] = exts;
+    htmlAudio.onerror = () => tryRealAudio(idx, rest);
+    htmlAudio.oncanplay = () => {
+      if (activeTrack !== idx) return;
+      htmlAudio.onerror = null;
+      htmlAudio.oncanplay = null;
+      progressWrap.classList.add('visible');
+      nowPlayingEl.textContent = `Now playing: ${cfg.name} (${cfg.base}${ext})`;
+    };
+    htmlAudio.src = cfg.base + ext;
+    htmlAudio.play().catch(() => tryRealAudio(idx, rest));
+  }
+
+  function playTrack(idx) {
+    if (activeTrack === idx) { stopAllAudio(); return; }
+    stopAllAudio();
+    activeTrack = idx;
+    const row = document.querySelector(`.track-row[data-track="${idx}"]`);
+    row.classList.add('playing');
+    row.querySelector('.play-btn').innerHTML = '&#9632;';
+    nowPlayingEl.textContent = `Loading ${trackConfigs[idx].name}...`;
+    tryRealAudio(idx);
+  }
+
+  document.querySelectorAll('.track-row').forEach(row => {
+    row.querySelector('.play-btn').addEventListener('click', () => playTrack(Number(row.dataset.track)));
+  });
+  document.getElementById('stopAudioBtn').addEventListener('click', stopAllAudio);
+
+  // 4. Ticket Stub Generator
+  const overlay = document.getElementById('ticketOverlay');
+  document.querySelectorAll('.ticket-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('tDate').textContent = btn.dataset.date;
+      document.getElementById('tCity').textContent = btn.dataset.city;
+      document.getElementById('tVenue').textContent = btn.dataset.venue;
+      overlay.classList.add('open');
+    });
+  });
+  document.getElementById('closeTicket').addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+
+  // 5. Merch Cart
+  const cart = [];
+  const drawer = document.getElementById('cartDrawer');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartCountEl = document.getElementById('cartCount');
+  const cartTotalEl = document.getElementById('cartTotal');
+
+  function renderCart() {
+    cartCountEl.textContent = cart.length;
+    const total = cart.reduce((sum, i) => sum + i.price, 0);
+    cartTotalEl.textContent = `$${total}`;
+    if (!cart.length) {
+      cartItemsEl.innerHTML = '<p class="track-meta">Your merch bag is empty.</p>';
+      return;
+    }
+    cartItemsEl.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div><strong>${item.name}</strong><br/><span class="track-meta">$${item.price}</span></div>
+        <button class="btn btn-outline" style="padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="removeCart(${i})">Remove</button>
+      </div>
+    `).join('');
+  }
+  window.removeCart = (i) => { cart.splice(i, 1); renderCart(); };
+  document.querySelectorAll('.add-cart').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cart.push({ name: btn.dataset.name, price: Number(btn.dataset.price) });
+      renderCart();
+      drawer.classList.add('open');
+    });
+  });
+  document.getElementById('openCartBtn').addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('closeCartBtn').addEventListener('click', () => drawer.classList.remove('open'));
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if (!cart.length) return;
+    alert('Thanks for supporting Newd River! (Demo checkout — no card charged, though Toby appreciates the brake pad fund.)');
+    cart.length = 0;
+    renderCart();
+    drawer.classList.remove('open');
+  });
+  renderCart();
+</script>
+</body>
+</html>
